@@ -19,7 +19,6 @@ CREATE TABLE IF NOT EXISTS players (
     score INTEGER NOT NULL
 )
 """)
-
 connection.commit()
 
 # DESIGN
@@ -37,7 +36,6 @@ h1, h2, h3, p, label {
 # HEADER
 st.title("🏆 GAME LEADERBOARD")
 st.caption("Compete. Score. Climb the rankings.")
-
 st.divider()
 
 # PLAYER REGISTRATION
@@ -45,12 +43,7 @@ st.subheader("🎮 Register a score")
 
 with st.form("player_form"):
     name = st.text_input("Player name")
-    score = st.number_input(
-        "Player score",
-        min_value=0,
-        step=10
-    )
-
+    score = st.number_input("Player score", min_value=0, step=10)
     submitted = st.form_submit_button("Submit score")
 
     if submitted:
@@ -74,8 +67,7 @@ def get_rank(score):
         return "PRO 🥇"
     elif score >= 100:
         return "BEGINNER 🎮"
-    else:
-        return "ROOKIE ⭐"
+    return "ROOKIE ⭐"
 
 # LEADERBOARD
 st.subheader("🥇 Current leaderboard")
@@ -86,17 +78,14 @@ FROM players
 GROUP BY name
 ORDER BY best_score DESC, name ASC
 """)
-
 players = cursor.fetchall()
 
 if players:
     st.metric("Registered players", len(players))
-
     for position, (player_name, player_score) in enumerate(players, start=1):
         rank = get_rank(player_score)
-
         st.markdown(
-            f"**#{position} — {player_name}**  \\n"
+            f"**#{position} — {player_name}**  \n"
             f"{player_score:,} points · {rank}"
         )
         st.divider()
@@ -104,5 +93,4 @@ else:
     st.info("No players yet. Be the first to register!")
 
 connection.close()
-
 st.caption("Game Leaderboard System | Built with Python")
