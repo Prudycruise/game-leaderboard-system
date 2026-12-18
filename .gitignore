@@ -1,25 +1,21 @@
-
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Secrets
+# Local secrets and environment files
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
-# Supabase temporary files
-supabase/.temp/
-
-# Local database
+# Local database files
 *.db
 *.sqlite
 *.sqlite3
 
-# Editor and OS files
-.vscode/
+# OS/editor files
 .DS_Store
 Thumbs.db
+.vscode/
